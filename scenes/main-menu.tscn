@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://d320181l7ghbk"]
+
+[ext_resource type="FontFile" uid="uid://i7ag3r7d3onb" path="res://assets/font/Bricolage_Grotesque/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf" id="1_rk22q"]
+
+[sub_resource type="FontVariation" id="FontVariation_potab"]
+base_font = ExtResource("1_rk22q")
+variation_opentype = {
+1869640570: 96,
+2003072104: 100,
+2003265652: 800
+}
+
+[sub_resource type="Theme" id="Theme_mjfn4"]
+Button/font_sizes/font_size = 36
+Button/fonts/font = SubResource("FontVariation_potab")
+
+[node name="MainMenu" type="Control" unique_id=1966055753]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1386766720]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 33.74
+offset_top = -26.0
+offset_right = 109.740005
+offset_bottom = 26.0
+grow_vertical = 2
+theme = SubResource("Theme_mjfn4")
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=568914314]
+layout_mode = 2
+text = "Play"
