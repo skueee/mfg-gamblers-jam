@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bpc05iux6to8m"]
+
+[ext_resource type="Script" uid="uid://24yac326rywt" path="res://scripts/dialog_box.gd" id="1_tihiy"]
+[ext_resource type="FontFile" uid="uid://i7ag3r7d3onb" path="res://assets/font/Bricolage_Grotesque/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf" id="1_xvd2c"]
+
+[sub_resource type="FontVariation" id="FontVariation_potab"]
+base_font = ExtResource("1_xvd2c")
+
+[sub_resource type="LabelSettings" id="LabelSettings_mjfn4"]
+font = SubResource("FontVariation_potab")
+font_size = 19
+
+[sub_resource type="FontVariation" id="FontVariation_jjxn8"]
+base_font = ExtResource("1_xvd2c")
+variation_opentype = {
+1869640570: 96,
+2003072104: 90,
+2003265652: 500
+}
+
+[sub_resource type="FontVariation" id="FontVariation_lnu2h"]
+base_font = ExtResource("1_xvd2c")
+variation_opentype = {
+1869640570: 96,
+2003072104: 90,
+2003265652: 700
+}
+variation_embolden = 0.2
+
+[node name="DialogBox" type="ColorRect" unique_id=1015429783]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -146.0
+offset_right = 260.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_tihiy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1454772461]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = 10.0
+offset_right = -13.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Speaker" type="Label" parent="VBoxContainer" unique_id=224311802]
+unique_name_in_owner = true
+layout_mode = 2
+text = "John Doe"
+label_settings = SubResource("LabelSettings_mjfn4")
+
+[node name="Text" type="RichTextLabel" parent="VBoxContainer" unique_id=1391623802]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/normal_font = SubResource("FontVariation_jjxn8")
+theme_override_fonts/bold_font = SubResource("FontVariation_lnu2h")
+bbcode_enabled = true
+text = "Lorem Ipsum dolor [b]sit[/b] amet?"
+fit_content = true
+
+[node name="DialogueTimer" type="Timer" parent="." unique_id=2004960648]
+unique_name_in_owner = true
+one_shot = true
+
+[connection signal="timeout" from="DialogueTimer" to="." method="_on_dialogue_timer_timeout"]

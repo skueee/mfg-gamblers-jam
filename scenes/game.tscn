@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ctsmdb2fpwcir"]
 
 [ext_resource type="Script" uid="uid://bh0nicr3jrptr" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://bpc05iux6to8m" path="res://scenes/dialog_box.tscn" id="2_yqjtg"]
 
 [node name="Game" type="Control" unique_id=200571206]
 layout_mode = 3
@@ -10,3 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_uwrxv")
+
+[node name="DialogBox" parent="." unique_id=1015429783 instance=ExtResource("2_yqjtg")]
+layout_mode = 0
+anchors_preset = 0
