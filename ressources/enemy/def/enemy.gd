@@ -5,19 +5,19 @@ extends Resource
 @export var questions: Array[QuestionData]
 
 @export_subgroup("Dialogs")
-@export var start: String
+@export var start_dialog: Array[String]
 
-@export var end_bad: String
-@export var end_middle: String
-@export var end_good: String
-@export var end_excellent: String
+@export var end_bad_dialog: Array[String]
+@export var end_middle_dialog: Array[String]
+@export var end_good_dialog: Array[String]
+@export var end_excellent_dialog: Array[String]
 
 
-func _init(p_enemy_name = "john doe", p_questions = [], p_start = "", p_end_bad = "", p_end_middle = "", p_end_good = "", p_end_excellent = ""):
+func _init(p_enemy_name = "john doe", p_questions = [], p_start_dialog = "", p_end_bad_dialog = "", p_end_middle_dialog = "", p_end_good_dialog = "", p_end_excellent_dialog = ""):
 	enemy_name = p_enemy_name
 	questions = p_questions
-	start = p_start
-	end_bad = p_end_bad
-	end_middle = p_end_middle
-	end_good = p_end_good
-	end_excellent = p_end_excellent
+	start_dialog = p_start_dialog
+	end_bad_dialog = p_end_bad_dialog
+	end_middle_dialog = p_end_middle_dialog
+	end_good_dialog = p_end_good_dialog
+	end_excellent_dialog = p_end_excellent_dialog
