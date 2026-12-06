@@ -13,5 +13,6 @@ grow_vertical = 2
 script = ExtResource("1_uwrxv")
 
 [node name="DialogBox" parent="." unique_id=1015429783 instance=ExtResource("2_yqjtg")]
-layout_mode = 0
-anchors_preset = 0
+layout_mode = 1
+offset_top = -143.0
+offset_bottom = -24.0
