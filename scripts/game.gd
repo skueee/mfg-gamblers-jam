@@ -5,6 +5,7 @@ extends Control
 var round: int
 var money: int
 var current_enemy: Enemy
+var past_enemies_index: Array[int]
 var questions: Array[QuestionData]
 
 func _ready():
@@ -12,14 +13,19 @@ func _ready():
 	money = 100
 
 func new_round():
-	current_enemy = enemies.pick_random()
+	current_enemy = null
+	while current_enemy == null:
+		var rand = randi() % len(enemies)
+		if not past_enemies_index.has(rand):
+			past_enemies_index.append(rand)
+			current_enemy = enemies[rand]
 	
 	questions = []
 	var used_index = []
-	for i in range(1,5):
+	for i in range(5):
 		var index = -1
 		while index == -1: 
-			var rand = randi() % len(current_enemy.questions) - 1
+			var rand = randi() % len(current_enemy.questions)
 			if not used_index.has(rand):
 				index = rand
 
