@@ -12,6 +12,7 @@ func _ready():
 	hide()
 	
 func show_dialog(lines: Array[String], speaker: String, lines_delay: float, end_delay: float):
+	print("heyyy")
 	show()
 	
 	curr_dialogue_lines = lines
@@ -52,4 +53,4 @@ func show_line(line: String):
 		%Text.text = line
 
 func _on_dialogue_timer_timeout() -> void:
-	pass
+	next_line()

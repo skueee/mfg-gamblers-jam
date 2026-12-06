@@ -11,10 +11,12 @@ var questions: Array[QuestionData]
 func _ready():
 	round = 1
 	money = 100
+	new_round()
 
 func new_round():
 	current_enemy = null
 	while current_enemy == null:
+		print("hey")
 		var rand = randi() % len(enemies)
 		if not past_enemies_index.has(rand):
 			past_enemies_index.append(rand)
@@ -32,5 +34,6 @@ func new_round():
 		used_index.append(index)
 		questions.append(current_enemy.questions[index])
 	
-	$DialogBox.show_dialog(current_enemy.start)
+	$DialogBox.show_dialog(current_enemy.start_dialog, current_enemy.enemy_name, 1, 1.5)
+	print("shown")
 	await $DialogBox.finish_dialog
