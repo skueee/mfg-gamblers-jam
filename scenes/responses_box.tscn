@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://db60tl74ec1lr"]
+
+[ext_resource type="FontFile" uid="uid://i7ag3r7d3onb" path="res://assets/font/Bricolage_Grotesque/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf" id="1_r53jp"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_gee14"]
+color = Color(1, 1, 1, 1)
+grow_begin = -50.0
+grow_end = -50.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mjfn4"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_potab"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_lnu2h"]
+base_font = ExtResource("1_r53jp")
+variation_opentype = {
+1869640570: 96,
+2003072104: 90,
+2003265652: 700
+}
+variation_embolden = 0.2
+
+[sub_resource type="FontVariation" id="FontVariation_u5sy4"]
+base_font = ExtResource("1_r53jp")
+variation_opentype = {
+1869640570: 96,
+2003072104: 90,
+2003265652: 500
+}
+
+[sub_resource type="Theme" id="Theme_mjfn4"]
+HSeparator/constants/separation = 10
+HSeparator/styles/separator = SubResource("StyleBoxLine_gee14")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_mjfn4")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_potab")
+RichTextLabel/font_sizes/bold_font_size = 21
+RichTextLabel/font_sizes/normal_font_size = 21
+RichTextLabel/fonts/bold_font = SubResource("FontVariation_lnu2h")
+RichTextLabel/fonts/normal_font = SubResource("FontVariation_u5sy4")
+VBoxContainer/constants/separation = 45
+
+[sub_resource type="FontVariation" id="FontVariation_potab"]
+base_font = ExtResource("1_r53jp")
+variation_embolden = 0.5
+
+[sub_resource type="LabelSettings" id="LabelSettings_mjfn4"]
+font = SubResource("FontVariation_potab")
+font_size = 23
+
+[node name="ResponsesBox" type="ColorRect" unique_id=845257313]
+offset_left = 863.0
+offset_top = 78.0
+offset_right = 1124.0
+offset_bottom = 437.0
+theme = SubResource("Theme_mjfn4")
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=647470835]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Choice1" type="RichTextLabel" parent="VBoxContainer" unique_id=172081889]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Lorem Ipsum Dolor"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1790407856]
+layout_mode = 2
+
+[node name="Choice2" type="RichTextLabel" parent="VBoxContainer" unique_id=158147644]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Lorem Ipsum Dolor"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=1501527445]
+layout_mode = 2
+
+[node name="Choice3" type="RichTextLabel" parent="VBoxContainer" unique_id=375554392]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Lorem Ipsum Dolor"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=1194929207]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_right = 326.6983
+offset_bottom = 29.0
+grow_vertical = 0
+rotation = -1.5707964
+text = "Use your mouse to make a choice"
+label_settings = SubResource("LabelSettings_mjfn4")
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=322270456]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -125.5
+offset_top = 6.0
+offset_right = 125.5
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 0
+value = 29.39
+show_percentage = false
