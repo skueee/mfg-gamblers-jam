@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://db60tl74ec1lr"]
 
 [ext_resource type="FontFile" uid="uid://i7ag3r7d3onb" path="res://assets/font/Bricolage_Grotesque/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf" id="1_r53jp"]
+[ext_resource type="Script" uid="uid://b2nksfx0ju8ej" path="res://scripts/responses_box.gd" id="2_wjys4"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_gee14"]
 color = Color(1, 1, 1, 1)
@@ -35,7 +36,7 @@ variation_opentype = {
 }
 
 [sub_resource type="Theme" id="Theme_mjfn4"]
-HSeparator/constants/separation = 10
+HSeparator/constants/separation = 4
 HSeparator/styles/separator = SubResource("StyleBoxLine_gee14")
 ProgressBar/styles/background = SubResource("StyleBoxFlat_mjfn4")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_potab")
@@ -43,7 +44,10 @@ RichTextLabel/font_sizes/bold_font_size = 21
 RichTextLabel/font_sizes/normal_font_size = 21
 RichTextLabel/fonts/bold_font = SubResource("FontVariation_lnu2h")
 RichTextLabel/fonts/normal_font = SubResource("FontVariation_u5sy4")
-VBoxContainer/constants/separation = 45
+VBoxContainer/constants/separation = 0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mjfn4"]
+size = Vector2(257, 115)
 
 [sub_resource type="FontVariation" id="FontVariation_potab"]
 base_font = ExtResource("1_r53jp")
@@ -58,8 +62,10 @@ offset_left = 863.0
 offset_top = 78.0
 offset_right = 1124.0
 offset_bottom = 437.0
+mouse_filter = 1
 theme = SubResource("Theme_mjfn4")
 color = Color(0, 0, 0, 1)
+script = ExtResource("2_wjys4")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=647470835]
 layout_mode = 1
@@ -73,9 +79,20 @@ alignment = 1
 [node name="Choice1" type="RichTextLabel" parent="VBoxContainer" unique_id=172081889]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+bbcode_enabled = true
 text = "Lorem Ipsum Dolor"
 fit_content = true
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Choice1Area" type="Area2D" parent="VBoxContainer/Choice1" unique_id=272171663]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VBoxContainer/Choice1/Choice1Area" unique_id=41061267]
+position = Vector2(130.5, 59.5)
+shape = SubResource("RectangleShape2D_mjfn4")
 
 [node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1790407856]
 layout_mode = 2
@@ -83,9 +100,20 @@ layout_mode = 2
 [node name="Choice2" type="RichTextLabel" parent="VBoxContainer" unique_id=158147644]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+bbcode_enabled = true
 text = "Lorem Ipsum Dolor"
 fit_content = true
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Choice2Area" type="Area2D" parent="VBoxContainer/Choice2" unique_id=774317441]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VBoxContainer/Choice2/Choice2Area" unique_id=133624166]
+position = Vector2(131, 58)
+shape = SubResource("RectangleShape2D_mjfn4")
 
 [node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=1501527445]
 layout_mode = 2
@@ -93,9 +121,20 @@ layout_mode = 2
 [node name="Choice3" type="RichTextLabel" parent="VBoxContainer" unique_id=375554392]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+bbcode_enabled = true
 text = "Lorem Ipsum Dolor"
 fit_content = true
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Choice3Area" type="Area2D" parent="VBoxContainer/Choice3" unique_id=1880039477]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VBoxContainer/Choice3/Choice3Area" unique_id=1252564293]
+position = Vector2(130, 56)
+shape = SubResource("RectangleShape2D_mjfn4")
 
 [node name="Label" type="Label" parent="." unique_id=1194929207]
 layout_mode = 1
@@ -126,3 +165,17 @@ grow_horizontal = 2
 grow_vertical = 0
 value = 29.39
 show_percentage = false
+
+[node name="QuestionTime" type="Timer" parent="." unique_id=844297894]
+one_shot = true
+
+[connection signal="input_event" from="VBoxContainer/Choice1/Choice1Area" to="." method="_on_choice_1_area_input_event"]
+[connection signal="mouse_entered" from="VBoxContainer/Choice1/Choice1Area" to="." method="_on_choice_1_area_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Choice1/Choice1Area" to="." method="_on_choice_1_area_mouse_exited"]
+[connection signal="input_event" from="VBoxContainer/Choice2/Choice2Area" to="." method="_on_choice_2_area_input_event"]
+[connection signal="mouse_entered" from="VBoxContainer/Choice2/Choice2Area" to="." method="_on_choice_2_area_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Choice2/Choice2Area" to="." method="_on_choice_2_area_mouse_exited"]
+[connection signal="input_event" from="VBoxContainer/Choice3/Choice3Area" to="." method="_on_choice_3_area_input_event"]
+[connection signal="mouse_entered" from="VBoxContainer/Choice3/Choice3Area" to="." method="_on_choice_3_area_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Choice3/Choice3Area" to="." method="_on_choice_3_area_mouse_exited"]
+[connection signal="timeout" from="QuestionTime" to="." method="_on_question_time_timeout"]
