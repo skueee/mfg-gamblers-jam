@@ -1,7 +1,95 @@
 [gd_scene format=3 uid="uid://ctsmdb2fpwcir"]
 
 [ext_resource type="Script" uid="uid://bh0nicr3jrptr" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://dp8m05506x65q" path="res://ressources/enemy/def/enemy.gd" id="2_iywne"]
 [ext_resource type="PackedScene" uid="uid://bpc05iux6to8m" path="res://scenes/dialog_box.tscn" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://cl1kh6qle2l7e" path="res://ressources/enemy/def/QuestionData.gd" id="3_p57ef"]
+[ext_resource type="Script" uid="uid://dk74c7hv77ims" path="res://ressources/enemy/def/ResponseData.gd" id="4_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://db60tl74ec1lr" path="res://scenes/responses_box.tscn" id="6_p57ef"]
+
+[sub_resource type="Resource" id="Resource_iywne"]
+script = ExtResource("4_u5sy4")
+response = "Froncais"
+metadata/_custom_type_script = "uid://dk74c7hv77ims"
+
+[sub_resource type="Resource" id="Resource_lnu2h"]
+script = ExtResource("3_p57ef")
+question = "Cheese"
+responses = Array[ExtResource("4_u5sy4")]([SubResource("Resource_iywne"), SubResource("Resource_iywne"), SubResource("Resource_iywne")])
+metadata/_custom_type_script = "uid://cl1kh6qle2l7e"
+
+[sub_resource type="Resource" id="Resource_p57ef"]
+script = ExtResource("4_u5sy4")
+response = "English"
+metadata/_custom_type_script = "uid://dk74c7hv77ims"
+
+[sub_resource type="Resource" id="Resource_u5sy4"]
+script = ExtResource("4_u5sy4")
+response = "Duche"
+metadata/_custom_type_script = "uid://dk74c7hv77ims"
+
+[sub_resource type="Resource" id="Resource_lbhrr"]
+script = ExtResource("3_p57ef")
+question = "Fromage"
+responses = Array[ExtResource("4_u5sy4")]([SubResource("Resource_p57ef"), SubResource("Resource_u5sy4"), SubResource("Resource_iywne")])
+metadata/_custom_type_script = "uid://cl1kh6qle2l7e"
+
+[sub_resource type="Resource" id="Resource_gee14"]
+script = ExtResource("4_u5sy4")
+response = "This is hell"
+metadata/_custom_type_script = "uid://dk74c7hv77ims"
+
+[sub_resource type="Resource" id="Resource_0tnpc"]
+script = ExtResource("4_u5sy4")
+response = "Debug type shit"
+metadata/_custom_type_script = "uid://dk74c7hv77ims"
+
+[sub_resource type="Resource" id="Resource_dinhu"]
+script = ExtResource("3_p57ef")
+question = "Kaas"
+responses = Array[ExtResource("4_u5sy4")]([SubResource("Resource_u5sy4"), SubResource("Resource_gee14"), SubResource("Resource_0tnpc")])
+metadata/_custom_type_script = "uid://cl1kh6qle2l7e"
+
+[sub_resource type="Resource" id="Resource_vtaks"]
+script = ExtResource("4_u5sy4")
+response = "Aaaah"
+metadata/_custom_type_script = "uid://dk74c7hv77ims"
+
+[sub_resource type="Resource" id="Resource_kvuet"]
+script = ExtResource("3_p57ef")
+question = "Idk"
+responses = Array[ExtResource("4_u5sy4")]([SubResource("Resource_gee14"), SubResource("Resource_0tnpc"), SubResource("Resource_vtaks")])
+metadata/_custom_type_script = "uid://cl1kh6qle2l7e"
+
+[sub_resource type="Resource" id="Resource_kvpfn"]
+script = ExtResource("4_u5sy4")
+response = "Argreg"
+metadata/_custom_type_script = "uid://dk74c7hv77ims"
+
+[sub_resource type="Resource" id="Resource_trtic"]
+script = ExtResource("3_p57ef")
+question = "Aaaaa"
+responses = Array[ExtResource("4_u5sy4")]([SubResource("Resource_0tnpc"), SubResource("Resource_vtaks"), SubResource("Resource_kvpfn")])
+metadata/_custom_type_script = "uid://cl1kh6qle2l7e"
+
+[sub_resource type="Resource" id="Resource_ir15t"]
+script = ExtResource("3_p57ef")
+question = "dfef"
+responses = Array[ExtResource("4_u5sy4")]([SubResource("Resource_vtaks"), SubResource("Resource_0tnpc"), SubResource("Resource_kvpfn")])
+metadata/_custom_type_script = "uid://cl1kh6qle2l7e"
+
+[sub_resource type="Resource" id="Resource_ca42v"]
+script = ExtResource("3_p57ef")
+question = "bruh"
+responses = Array[ExtResource("4_u5sy4")]([SubResource("Resource_kvpfn"), SubResource("Resource_vtaks"), SubResource("Resource_0tnpc")])
+metadata/_custom_type_script = "uid://cl1kh6qle2l7e"
+
+[sub_resource type="Resource" id="Resource_yqjtg"]
+script = ExtResource("2_iywne")
+enemy_name = "Debug"
+questions = Array[ExtResource("3_p57ef")]([SubResource("Resource_lnu2h"), SubResource("Resource_lbhrr"), SubResource("Resource_dinhu"), SubResource("Resource_kvuet"), SubResource("Resource_trtic"), SubResource("Resource_ir15t"), SubResource("Resource_ca42v")])
+start_dialog = Array[String](["I love you", "Do you??????"])
+metadata/_custom_type_script = "uid://dp8m05506x65q"
 
 [node name="Game" type="Control" unique_id=200571206]
 layout_mode = 3
@@ -10,7 +98,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("1_uwrxv")
+enemies = Array[ExtResource("2_iywne")]([SubResource("Resource_yqjtg")])
 
 [node name="DialogBox" parent="." unique_id=1015429783 instance=ExtResource("2_yqjtg")]
 layout_mode = 1

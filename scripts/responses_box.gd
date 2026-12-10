@@ -5,12 +5,12 @@ signal question_finished(choice: int)
 var active = false
 var total_time: float
 
-func show_responses(responses: Array[String], time: float):
+func show_responses(responses: Array[ResponseData], time: float):
 	show()
 	
-	%Choice1.text = responses[0]
-	%Choice2.text = responses[1]
-	%Choice3.text = responses[2]
+	%Choice1.text = responses[0].response
+	%Choice2.text = responses[1].response
+	%Choice3.text = responses[2].response
 	
 	total_time = time
 	$QuestionTime.start(time)
@@ -26,8 +26,7 @@ func _process(_delta: float) -> void:
 func stop(choice: int):
 	if not active:
 		return
-		
-	print(choice)
+
 	$QuestionTime.stop()
 	hide()
 	active = false
@@ -37,16 +36,19 @@ func _on_question_time_timeout() -> void:
 	stop(0)
 
 func _on_choice_1_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
+	if event is InputEventMouseButton and event.button_index == MouseButton.MOUSE_BUTTON_LEFT and event.pressed:
 		stop(1)
+		print("choose 1")
 
 func _on_choice_2_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
+	if event is InputEventMouseButton and event.button_index == MouseButton.MOUSE_BUTTON_LEFT and event.pressed:
 		stop(2)
+		print("choose 2")
 
 func _on_choice_3_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
+	if event is InputEventMouseButton and event.button_index == MouseButton.MOUSE_BUTTON_LEFT and event.pressed:
 		stop(3)
+		print("choose 3")
 
 func hover(enter: bool, choice: int):
 	var target: RichTextLabel

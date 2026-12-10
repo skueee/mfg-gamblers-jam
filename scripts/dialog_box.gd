@@ -12,7 +12,6 @@ func _ready():
 	hide()
 	
 func show_dialog(lines: Array[String], speaker: String, lines_delay: float, end_delay: float):
-	print("heyyy")
 	show()
 	
 	curr_dialogue_lines = lines
@@ -45,9 +44,10 @@ func hide_dialog():
 	dialogue_active = false
 	finish_dialog.emit()
 
-func show_question(question: String, speaker: String):
+func show_question(question: QuestionData, speaker: String):
+	show()
 	%Speaker.text = speaker
-	show_line(question)
+	show_line(question.question)
 
 func show_line(line: String):
 		%Text.text = line
