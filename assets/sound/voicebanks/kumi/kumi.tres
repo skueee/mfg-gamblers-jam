@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Voicebank" format=3 uid="uid://yk8qsxff655c"]
+
+[ext_resource type="Script" uid="uid://du2w7i1hbtihn" path="res://ressources/voicebank/voicebank.gd" id="1_nb002"]
+
+[resource]
+script = ExtResource("1_nb002")
+folder = "res://assets/sound/voicebanks/kumi"
+metadata/_custom_type_script = "uid://du2w7i1hbtihn"
